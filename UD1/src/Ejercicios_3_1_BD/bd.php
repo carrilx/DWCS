@@ -8,7 +8,7 @@ define("DSN", "mysql:host=db;dbname=ejercicio3_1");
 define("BD_USER", "usuario");
 define("BD_PASS", "abc1234");
 
-function getConnection()
+function getConnection():PDO
 {
     try {
         $bd = new PDO(DSN, BD_USER, BD_PASS);

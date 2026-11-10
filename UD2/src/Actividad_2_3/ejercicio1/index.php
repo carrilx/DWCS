@@ -1,13 +1,20 @@
 <?php
-if(isset($_COOKIE['nombre'])){
-$tema = $_POST["estilo"];
 
-$rutaTema = "styles/$tema.css";
+if (isset($_GET['clear'])) {
+    setcookie("estilo", "", time() - 3600); // Expira la cookie
 }
 
+if(isset($_COOKIE['estilo'])){
+    $estilo = $_COOKIE["estilo"];
+}else {
+    $estilo = "default";
+}
 
-setcookie("default",$default);
-
+if (isset($_POST['estilo']) && !empty($_POST['estilo'])) {
+    $estilo = $_POST['estilo'];
+    //Creo la cookie
+    setcookie("nombre", $estilo, time() + 300);
+}
 ?>
 
 <!DOCTYPE html>
@@ -15,7 +22,7 @@ setcookie("default",$default);
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="styles/default.css">
+        <link rel="stylesheet" href= "styles/<?php echo $estilo; ?>.css">
         <title>Ejercicio 3.3.1</title>
     </head>
     <body>

@@ -13,7 +13,7 @@ if(isset($_COOKIE['estilo'])){
 if (isset($_POST['estilo']) && !empty($_POST['estilo'])) {
     $estilo = $_POST['estilo'];
     //Creo la cookie
-    setcookie("nombre", $estilo, time() + 300);
+    setcookie("estilo", $estilo, time() + 300);
 }
 ?>
 

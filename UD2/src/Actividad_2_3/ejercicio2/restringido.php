@@ -1,3 +1,11 @@
+<?php
+session_start();
+if(!isset($_SESSION['nic'])){
+    header("Location: login.php");
+    exit();
+}
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,7 +15,7 @@
 </head>
 <body>
     <h1>Sección restringida</h1>
-    Estás logueado con el usuario [nombre_usuario]. Pulsa aquí para salir: <a href="">Logout</a>
+    Estás logueado con el usuario [nombre_usuario]. Pulsa aquí para salir: <a href="logOut.php?logout=true">Logout</a>
     <p>
         Esta sección esta restringida solo para los usuarios que están registrados.
     </p>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../src/estilos.css">
+        <title>Base de datos</title>
+    </head>
+    <body>
+        <h1>Bases de datos examen_ud2</h1>
+        <h2>Ejercicio 1: base de datos municipios</h2>
+        <img src="bd_1.png">
+
+        <h2>Código</h2>
+        <pre style="text-align: left; margin:auto; padding: 20px; width: fit-content; background-color:aliceblue">
+CREATE DATABASE municipios;
+USE municipios;
+CREATE TABLE `provincia` (
+  `cod_provincia` decimal(2,0) NOT NULL,
+  `nombre` varchar(15) NOT NULL,
+  PRIMARY KEY (`cod_provincia`)
+) ;
+CREATE TABLE `municipio` (
+  `cod_municipio` decimal(5,0) NOT NULL,
+  `nombre` varchar(40) NOT NULL,
+  `latitud` decimal(7,5) DEFAULT NULL,
+  `longitud` decimal(7,6) DEFAULT NULL,
+  `altitud` decimal(10,6) DEFAULT NULL,
+  `cod_provincia` decimal(2,0) DEFAULT NULL,
+  PRIMARY KEY (`cod_municipio`),
+  KEY `fk_municipio_provincia` (`cod_provincia`),
+  CONSTRAINT `fk_municipio_provincia` FOREIGN KEY (`cod_provincia`) REFERENCES `provincia` (`cod_provincia`)
+);
+    </pre>
+    <h2>Ejercicio 2: base de datos ejercicio2</h2>
+        <img src="bd_1.png">
+
+        <h2>Código</h2>
+        <pre style="text-align: left; margin:auto; padding: 20px; width: fit-content; background-color:aliceblue">
+CREATE DATABASE IF NOT EXISTS ejercicio2;
+USE ejercicio2;
+CREATE TABLE IF NOT EXISTS USUARIO(
+    nic VARCHAR(30) PRIMARY KEY,
+    nombre VARCHAR(60) NOT NULL,
+    apellido1 VARCHAR(100) NOT NULL,
+    apellido2 VARCHAR(100),
+    mail VARCHAR(320) NOT NULL,
+    pass CHAR(128) NOT NULL
+);
+    </pre>
+
+    <h2>Datos de conexión</h2>
+    <ul style="width: fit-content; margin: auto; text-align: left;">
+        <li>Servidor:   <code>mariadb</code></li>
+        <li>Usuario:    <code>root</code></li>
+        <li>Contraseña: <code>bitnami</code></li>
+    </ul>
+
+    </body>
+</html>

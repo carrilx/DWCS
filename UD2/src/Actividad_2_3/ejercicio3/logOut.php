@@ -1,10 +1,13 @@
 <?php
+session_start();
+
 if ($_SERVER['REQUEST_METHOD'] == 'GET'){
-    $_GET['logout'];
-    if($_GET['logout'] == true){
+    if(isset($_GET['logout']) && $_GET['logout'] === 'true'){
         session_unset();
+        session_destroy();
     }else{
-        var_dump("sasduifgassdauffbasd");
+        header('Location: login.php');
+        exit;
     }
 }
 ?>

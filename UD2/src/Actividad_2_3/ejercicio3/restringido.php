@@ -4,6 +4,10 @@ if(!isset($_SESSION['nic'])){
     header("Location: login.php");
     exit();
 }
+if($_SESSION['renovacion']<=time()){
+    session_regenerate_id(true);
+    $_SESSION['renovacion'] = time() + 600;
+}
 ?>
 
 <!DOCTYPE html>

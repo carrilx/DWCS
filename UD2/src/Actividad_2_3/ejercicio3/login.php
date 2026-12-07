@@ -2,18 +2,28 @@
 session_start();
 require_once "funciones.php";
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+if (isset($_SESSION['nic'])) {
+    header("Location: restringido.php");
+    exit;
+}
+
+if(isset($_COOKIE['recuerdame'])){
+    $nic = $_COOKIE['recuerdame'];
+}
+
+if (isset($_POST['nic'], $_POST['pass'])) {
     $nic = $_POST['nic'];
     $pass = $_POST['pass'];
-    $recuerdame = $_POST['recuerdame'];
 
-    if (comprobar_usuario($nic, $pass) == true) {
+    if (comprobar_usuario($nic, $pass)) {
+        session_regenerate_id(true);
+        $_SESSION['nic'] = $nic;
+        $_SESSION['renovacion'] = time() + 600;
+        if(isset($_POST['recuerdame'])){
+            setcookie('recuerdame', $nic, time() + 2592000);
+        }
         header("Location: restringido.php");
         exit;
-    }elseif(comprobar_usuario($nic, $pass) == true && $recuerdame == true){
-        comprobar_usuario($nic, $pass) == true;
-        header("Location: restringido.php");
-        
     }else{
         var_dump("Fallo de login");
     }
@@ -34,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <fieldset>
         <form action="" method="post">
             <label for="nic">Nombre de usuario (nic)</label><br>
-            <input type="text" name="nic"><br>
+            <input type="text" name="nic" value="<?= isset($nic)?$nic: "" ?>"><br>
             <label for="pass">Contraseña</label><br>
             <input type="password" name="pass"><br>
             <button type="submit">Acceder</button><br>

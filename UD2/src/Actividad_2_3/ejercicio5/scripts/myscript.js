@@ -5,7 +5,16 @@ const $productos = $d.querySelector("#lista-productos");
 const $carritoBody = $d.querySelector("#body-carrito");
 const $carritoFooter = $d.querySelector("#footer-carrito");
 
-const carrito = [];
+//funcion para crear json con los productos del carrito
+function guardarCarrito() {
+    fetch("index.php?pagina=carrito", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(carrito)
+    });
+}
 
 
 $carritoBody.addEventListener("click",ev=>{
@@ -16,16 +25,20 @@ $carritoBody.addEventListener("click",ev=>{
     let productoCarrito=carrito.find(el=>el.id==id)
     //console.log(ev.target.textContent)
     //console.log(ev.target.classList.contains("btn-info"))
-    if (ev.target.classList.contains("btn-info")) {
+    if (ev.target.classList.contains("btn-outline-primary")) {
       productoCarrito.cantidad++
+    
+      
     } else {
       productoCarrito.cantidad--
+    
       if (!productoCarrito.cantidad) {
         let index=carrito.findIndex(el=>el.id==id)
         carrito.splice(index,1)
       }
     }
     renderCarrito(carrito)
+    guardarCarrito()
   }
 })
 
@@ -85,6 +98,7 @@ function renderFooterCarrito(lleno,cantidad,precio) {
       ev.preventDefault()
       carrito.splice(0, carrito.length)
       renderCarrito(carrito)
+      guardarCarrito()
     })
   } else {
     $carritoFooter.innerHTML=`
@@ -115,6 +129,7 @@ $productos.addEventListener("click", (ev) => {
       carrito.push(productoCarrito);
     }
     renderCarrito(carrito);
+    guardarCarrito()
   }
 });
 
@@ -138,7 +153,7 @@ function renderProductos1(productos) {
 
 $d.addEventListener("DOMContentLoaded", async () => {
   try {
-    const respuesta = await fetch("productos.php");
+    const respuesta = await fetch("index.php?pagina=productos");
 
     if (!respuesta.ok) {
       throw new Error(`Error HTTP ${respuesta.status}`);
@@ -151,6 +166,7 @@ $d.addEventListener("DOMContentLoaded", async () => {
     }
 
     renderProductos1(productos);
+    renderCarrito(carrito);
   } catch (error) {
     console.error("No se pudieron cargar los productos:", error);
     $productos.textContent = "No se pudieron cargar los productos.";

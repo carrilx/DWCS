@@ -172,3 +172,40 @@ $d.addEventListener("DOMContentLoaded", async () => {
     $productos.textContent = "No se pudieron cargar los productos.";
   }
 });
+
+
+
+function renderCarrito2(carrito) {
+    let totalProductos = 0;
+    let totalPrecio = 0;
+
+    $carritoBody.innerHTML = carrito.map((actual, indice) => {
+
+        const producto = productos.find(
+            el => el.id == actual.productoId
+        );
+
+        const subtotal = producto.precio * actual.cantidad;
+
+        totalProductos += actual.cantidad;
+        totalPrecio += subtotal;
+
+        return `
+            <tr>
+                <td>${indice + 1}</td>
+                <td>${producto.title}</td>
+                <td>${actual.cantidad}</td>
+                <td>
+                    <button class="btn btn-outline-primary btn-sm"
+                        data-producto-carrito-id="${actual.id}">+</button>
+
+                    <button class="btn btn-danger btn-sm"
+                        data-producto-carrito-id="${actual.id}">-</button>
+                </td>
+                <td>${subtotal}</td>
+            </tr>
+        `;
+    }).join("");
+
+    renderFooterCarrito(carrito.length, totalProductos, totalPrecio);
+}

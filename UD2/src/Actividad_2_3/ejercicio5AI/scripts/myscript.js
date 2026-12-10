@@ -16,7 +16,6 @@ function guardarCarrito() {
     });
 }
 
-
 $carritoBody.addEventListener("click",ev=>{
   ev.preventDefault()
 
@@ -172,8 +171,6 @@ $d.addEventListener("DOMContentLoaded", async () => {
     $productos.textContent = "No se pudieron cargar los productos.";
   }
 });
-
-
 
 function renderCarrito2(carrito) {
     let totalProductos = 0;

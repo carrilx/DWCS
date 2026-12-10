@@ -39,12 +39,12 @@ const productos = [
 const $d = document,
 $lista_productos = $d.querySelector('#lista-productos'),
 $tabla_carrito = $d.querySelector('#body-carrito')
-const carrito = [];
 const $footer_carrito = $d.querySelector('#footer-carrito')
+let carrito = [];
 
 //Primero creamos el evento de DOM que lleva a cabo las funciones.
-$d.addEventListener('DOMContentLoaded', (ev)=>{
-    ev.preventDefault();
+$d.addEventListener('DOMContentLoaded', async (ev)=>{
+    await recuperarCarrito();
     renderProductos(productos);
     renderCarrito(carrito);
 })
@@ -121,7 +121,7 @@ function renderProductos(productos){
 
 }
 
-//Ahora renderizamos la tabla del carrito donde se acumulan y gestionan los productos
+//Renderizamos la tabla del carrito donde se acumulan y gestionan los productos
 function renderCarrito(carrito){
     let totalProductos = 0;
     let totalPrecio = 0;
@@ -155,7 +155,7 @@ function renderCarrito(carrito){
     renderFooterCarrito(carrito.length, totalProductos, totalPrecio)
 }
 
-//renderizamos el pie de la tabla del carrito
+//Renderizamos el pie de la tabla del carrito
 function renderFooterCarrito(lleno, cantidad, precio) {
     if(lleno){
         $footer_carrito.innerHTML = `
@@ -176,12 +176,24 @@ function renderFooterCarrito(lleno, cantidad, precio) {
 }
 
 //Enviamos el carrito al servidor para recoger con php
-function guardarCarrito(){
-    fetch("guardarCarrito.php", {
+async function guardarCarrito(){
+    const respuesta = await fetch("guardarCarrito.php", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
         body: JSON.stringify(carrito)
     });
+
+    //console.log("Estado HTTP:", respuesta.status);
+    //console.log("Carrito guardado:", await respuesta.text());
+}
+
+async function recuperarCarrito(){
+    const respuesta = await fetch("recuperarCarrito.php")
+
+    if (!respuesta.ok) {
+        throw new Error("No se pudo recuperar el carrito");
+    }
+    carrito = await respuesta.json()
 }
